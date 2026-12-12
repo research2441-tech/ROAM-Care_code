@@ -1,0 +1,39 @@
+{
+ "pooled_text": "Calibrating without the environment split gave identical outcomes on 4 of 5 seeds and changed outage from 0.438% to 0.439% on average; joint coverage per environment was 0.940, 0.957, 0.899 with the split and 0.944, 0.957, 0.907 pooled.",
+ "trace_text": "The patient spent 16 min at home, 25 min on the street and 23 min in the clinic. On this route RSSI-threshold switching was without a usable link for 23 s and changed radio 30 times; ROAM-Care was without a link for 3 s and changed radio 10 times. On the street ROAM-Care used mainly LoRaWAN (94%) and NB-IoT (5%). In the clinic the BLE bound exceeded the budget at 42% of decisions, and ROAM-Care used mainly NB-IoT (51%) and Thread (28%), whereas the threshold rule used mainly BLE (60%) and NB-IoT (40%) and reacted to each loss of its short-range link only after the margin had fallen below 3 dB.",
+ "seed_text": "ROAM-Care had lower outage than RSSI-threshold switching on 5 of 5 seeds and the lowest outage among the learning and threshold baselines on 5 of 5. Its per-seed outage ranged from 0.348% to 0.586% and its energy per report from 19.0 to 43.1 mJ, while LinUCB varied most across seeds (outage 1.171% to 1.819%), reflecting the instability of a linear model on raw probe features. The energy of ROAM-Care was the least stable quantity: on seed 3 its learner spent 47% of route time on NB-IoT and its idle energy reached 22.1 mJ per report, against 3.0 mJ on the median seed, while Conformal+priority stayed between 17.4 and 18.5 mJ on every seed.",
+ "sens_text": "For Conformal+priority, outage fell from 0.545% at $\\alpha=0.3$ to 0.446% at $\\alpha=0.05$ while energy per report rose from 18.1 to 29.0 mJ, broadly the expected trade: a smaller $\\alpha$ widens the bounds and excludes cheap radios more often. ROAM-Care moved from 0.503% to 0.427% outage and from 26.6 to 38.2 mJ over the same range; its learner adds variation between seeds on top of the effect of the filter.",
+ "zenodo": "",
+ "cdf_text": "The totals hide how outage is spread over routes (<<fig:cdfcal>>, left). ROAM-Care left 31% of routes without any outage and Conformal+priority 30%, against 0% for RSSI-threshold switching, 5% for DQN and 0% for NB-IoT only. The 90th percentile of per-route outage was 0.36% for ROAM-Care, 1.18% for the threshold rule and 0.05% for NB-IoT only, and the 99th percentile 9.20%, 12.62% and 14.46%: NB-IoT is often perfect but fails for long stretches on a few routes, which is why it wins the paired test against ROAM-Care yet loses on total outage.",
+ "calib_text": "How many calibration walks does the guarantee need (right panel)? Very few in this setting: with only 5 calibration routes (about 674 decision points) joint coverage averaged 0.938 over 20 random subsets, and its 10th percentile was 0.925, against a nominal 0.8; with all 100 routes it was 0.940. The worst subset at any size still covered 0.924 of test decisions, and the share of excluded radio decisions hardly moved (33.9% to 33.7%), because the regressors, fitted on the training routes, already carry most of the information and calibration only shifts them. For a deployment this suggests that a handful of recorded walks per site suffices to recalibrate, provided they cover each environment.",
+ "calib": {
+  "k": [
+   5,
+   10,
+   25,
+   50,
+   100
+  ],
+  "joint": [
+   0.9376557106172433,
+   0.9390723293917522,
+   0.939657689920135,
+   0.9399388985631709,
+   0.9402152200960001
+  ],
+  "p10": [
+   0.925378934566673,
+   0.9371455901042434,
+   0.9345514217659499,
+   0.939983923238447,
+   0.9402152200960001
+  ],
+  "excl": [
+   0.33892102264986346,
+   0.33741447974722244,
+   0.33703458568820205,
+   0.3369332699670886,
+   0.33689746470660265
+  ]
+ }
+}
